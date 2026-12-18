@@ -1,0 +1,77 @@
+schema_version: 1
+
+context:
+  version: "2.3.0"
+
+package:
+  name: mcp
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/m/mcp/mcp-${{ version }}.tar.gz
+  sha256: 8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - mcp = mcp.cli:app
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - uv-dynamic-versioning =0.14.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - anyio >=4.10
+    - cryptography >=3.4.0
+    - httpx2 >=2.10.0
+    - jsonschema >=4.20.0
+    - mcp-types ==${{ version }}
+    - opentelemetry-api >=1.28.0
+    - pydantic >=2.12.0,<3.0.0
+    - pyjwt >=2.10.1
+    - python-dotenv >=1.0.0
+    - python-multipart >=0.0.9
+    - pywin32-on-windows
+    - rich >=13.9.4
+    - sse-starlette >=3.0.0
+    - starlette >=0.48
+    - typer >=0.16.0
+    - typing-extensions >=4.13.0
+    - typing-inspection >=0.4.1
+    - uvicorn >=0.31.1
+  run_constraints:
+    - pywin32 >=311
+
+tests:
+  - python:
+      imports:
+        - mcp
+        - mcp.os.win32.utilities
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - mcp --help
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  summary: Model Context Protocol SDK
+  homepage: https://modelcontextprotocol.io
+  repository: https://github.com/modelcontextprotocol/python-sdk
+  documentation: https://py.sdk.modelcontextprotocol.io/
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - dbast
+    - pb01ka
