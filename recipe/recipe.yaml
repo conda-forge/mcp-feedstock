@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "2.4.0"
+  version: "2.4.1"
 
 package:
   name: mcp
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/m/mcp/mcp-${{ version }}.tar.gz
-  sha256: d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf
+  sha256: 9617ceb4193b1f6600c38749a71a5ec707fbc1201f8ae5bff2d951252eb5030d
 
 build:
   number: 0
